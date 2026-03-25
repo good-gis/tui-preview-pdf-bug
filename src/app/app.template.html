@@ -1,0 +1,41 @@
+<div class="tui-space_bottom-2">PDF rotation bug reproduction</div>
+
+  <button
+    size="m"
+    tuiButton
+    type="button"
+    class="tui-space_bottom-4"
+    (click)="show()"
+  >
+    Show preview with PDF
+  </button>
+
+  <ng-template #preview let-preview>
+    <tui-preview
+      [rotatable]="true"
+      [zoomable]="true"
+    >
+      <tui-preview-title>document.pdf</tui-preview-title>
+
+      <button
+        iconStart="@tui.x"
+        tuiIconButton
+        tuiPreviewAction
+        type="button"
+        (click)="preview.complete()"
+      >
+        Close
+      </button>
+
+      <pdf-viewer
+        [src]="pdfSrc"
+        [original-size]="true"
+        [show-all]="false"
+        [page]="1"
+        [fit-to-page]="false"
+        [autoresize]="false"
+        [zoom]="1"
+        style="display: block; width: 600px; height: 800px;"
+      ></pdf-viewer>
+    </tui-preview>
+  </ng-template>
